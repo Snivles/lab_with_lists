@@ -40,13 +40,38 @@ struct point * AddToTail(struct point **list,int x, int y){
     if (*list == NULL){*list = PtrIx;}
     else{
         struct point *current = *list;
-        for (struct point *current = *list; current->after; current = current->after);
-      current->after = PtrIx;
-      PtrIx->before = current;}
+        for (current = *list; current->after; current = current->after);
+      current->after = PtrIx;//после элемента
+      PtrIx->before = current;}// до элемента
     return PtrIx;
   }
   return NULL;
 }
+
+
+
+struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
+  struct point *PtrIx = (struct point*) malloc(sizeof(struct point));
+  if (PtrIx){
+    PtrIx->x = x;
+    PtrIx->y = y;
+    PtrIx->before = NULL;
+    PtrIx->after = NULL;
+
+    if (*list == NULL){*list = PtrIx;}
+      else{
+        struct point *current = *list;
+        for(current = *list; (current->after && (current->x != xx && current->y != yy));current = current->after);
+        (PtrIx->after) = (current->after);
+        current->after = PtrIx;
+        PtrIx->before = current;
+        (current->after)->before = PtrIx;
+      }
+  return PtrIx;
+}
+  return NULL;
+}
+
 
 
 
@@ -78,7 +103,7 @@ int main()
   el_c->before = el_b;
 
   AddToHead(&head,9,9);
-  AddToTail(&head,8,8);
+  AddPosleZnach(&head,5,5,9,9);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
