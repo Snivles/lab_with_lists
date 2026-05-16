@@ -62,19 +62,45 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
       else{
         struct point *current = *list;
         for(current = *list; (current->after && (current->x != xx && current->y != yy));current = current->after);
-        (PtrIx->after) = (current->after);
+        (PtrIx->after) =current->after;
         current->after = PtrIx;
         PtrIx->before = current;
-        (current->after)->before = PtrIx;
+        (current->after) = PtrIx;
       }
   return PtrIx;
 }
   return NULL;
 }
 
+struct point * AddPeredZnach(struct point **list,int x,int y, int xx, int yy){
+  struct point *PtrIx = (struct point*) malloc(sizeof(struct point));
+  if (PtrIx){
+    PtrIx->x = x;
+    PtrIx->y = y;
+    PtrIx->before = NULL;
+    PtrIx->after = NULL;
 
+    if (*list == NULL){*list = PtrIx;}
+      else{
+        struct point *current = *list;
+        for(current = *list; (current->after && (current->x != xx && current->y != yy));current = current->after);
+        PtrIx->before = current->before;
+        (current->before)->after = PtrIx;
+        PtrIx->after = current;
+        current->before = PtrIx;
+      }
+  return PtrIx;
+}
+  return NULL;
+}
 
-
+struct point * Find(struct point *list,int x,int y){
+  struct point *current = NULL;
+  if (list == NULL){return NULL;}
+    else{
+        for(current = list; (current->after && (current->x != x && current->y != y));current = current->after);}
+  return current;
+}
 
 int main()
 {
@@ -103,7 +129,8 @@ int main()
   el_c->before = el_b;
 
   AddToHead(&head,9,9);
-  AddPosleZnach(&head,5,5,9,9);
+  AddPeredZnach(&head,6,6,4,5);
+  AddPosleZnach(&head,5,5,4,5);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
