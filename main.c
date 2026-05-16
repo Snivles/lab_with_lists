@@ -1,7 +1,66 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+
+struct point {
+ int x;
+ int y;
+ struct point *before;
+ struct point *after;
+};
+
+
+bool AddToHead(struct point **list,int x, int y){
+  struct point *PtrIx = (struct point*) malloc(sizeof(struct point));
+  if (PtrIx){
+    PtrIx->x = x;
+    PtrIx->y = y;
+    PtrIx->after = NULL;
+    PtrIx->before = NULL;
+
+    if (*list == NULL){*list = PtrIx;}
+    else{
+      PtrIx->after = *list;
+      (*list)->before = PtrIx;
+      *list=PtrIx;}
+    return true;
+  }
+  return false;
+}
+
+
 
 int main()
 {
-    printf("Hello World!\n");
-    return 0;
+  struct point *head = NULL;
+  struct point *el_a = (struct point*)malloc(sizeof( struct point));
+  head = el_a;
+  el_a->x = 1;
+  el_a->y = 2;
+  el_a->before = NULL;
+  el_a->after = NULL;
+  struct point *el_b = (struct point*)malloc(sizeof( struct point));
+  el_b->x = 4;
+  el_b->y = 5;
+  el_b->before = NULL;
+  el_b->after = NULL;
+  struct point *el_c = (struct point*)malloc(sizeof( struct point));
+  el_c->x = 3;
+  el_c->y = 6;
+  el_c->before = NULL;
+  el_c->after = NULL;
+
+  el_a->after =el_b;
+  el_b->before = el_a;
+
+  el_b->after = el_c;
+  el_c->before = el_b;
+
+  AddToHead(&head,9,9);
+  struct point *ptrIx = NULL;
+  ptrIx = head;
+  while (ptrIx){
+  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  ptrIx = ptrIx->after;}
 }
