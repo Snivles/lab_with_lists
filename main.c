@@ -39,15 +39,17 @@ struct point * AddToTail(struct point **list,int x, int y){
 
     if (*list == NULL){*list = PtrIx;}
     else{
-      struct point *current = *list;
-      while((current->after)!= NULL){
-            current= current->after;}
+        struct point *current = *list;
+        for (struct point *current = *list; current->after; current = current->after);
       current->after = PtrIx;
       PtrIx->before = current;}
     return PtrIx;
   }
   return NULL;
 }
+
+
+
 
 int main()
 {
