@@ -29,7 +29,25 @@ bool AddToHead(struct point **list,int x, int y){
   return false;
 }
 
+struct point * AddToTail(struct point **list,int x, int y){
+  struct point *PtrIx = (struct point*) malloc(sizeof(struct point));
+  if (PtrIx){
+    PtrIx->x = x;
+    PtrIx->y = y;
+    PtrIx->before = NULL;
+    PtrIx->after = NULL;
 
+    if (*list == NULL){*list = PtrIx;}
+    else{
+      struct point *current = *list;
+      while((current->after)!= NULL){
+            current= current->after;}
+      current->after = PtrIx;
+      PtrIx->before = current;}
+    return PtrIx;
+  }
+  return NULL;
+}
 
 int main()
 {
@@ -58,6 +76,7 @@ int main()
   el_c->before = el_b;
 
   AddToHead(&head,9,9);
+  AddToTail(&head,8,8);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
