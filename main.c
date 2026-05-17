@@ -61,12 +61,18 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
     if (*list == NULL){*list = PtrIx;}
       else{
         struct point *current = *list;
-        for(current = *list; (current->after && (current->x != xx && current->y != yy));current = current->after);
+        for(current = *list; (current->after && (current->x != xx || current->y != yy));current = current->after);
+
+        if (current == NULL){
+      current->after = PtrIx;
+      PtrIx->before = current;
+        }
+        else{ // для конца
         (PtrIx->after) =current->after;
         current->after = PtrIx;
         PtrIx->before = current;
         (current->after) = PtrIx;
-      }
+      }}
   return PtrIx;
 }
   return NULL;
@@ -83,11 +89,18 @@ struct point * AddPeredZnach(struct point **list,int x,int y, int xx, int yy){
     if (*list == NULL){*list = PtrIx;}
       else{
         struct point *current = *list;
-        for(current = *list; (current->after && (current->x != xx && current->y != yy));current = current->after);
+        for(current = *list; (current->after && (current->x != xx || current->y != yy));current = current->after);
+        if (current==*list){
+          PtrIx->after = *list;
+          (*list)->before = PtrIx;
+          *list=PtrIx;
+        }
+        else{
         PtrIx->before = current->before;
         (current->before)->after = PtrIx;
         PtrIx->after = current;
         current->before = PtrIx;
+        }
       }
   return PtrIx;
 }
@@ -98,9 +111,36 @@ struct point * Find(struct point *list,int x,int y){
   struct point *current = NULL;
   if (list == NULL){return NULL;}
     else{
-        for(current = list; (current->after && (current->x != x && current->y != y));current = current->after);}
+        for(current = list; (current->after && (current->x != x || current->y != y));current = current->after);}
   return current;
 }
+
+
+
+
+
+bool DelHead(struct point **list){
+  if (*list == NULL){return true;}
+    else{
+      struct point *current = *list;
+
+      if (current->after != NULL){
+        current = current->after;
+        (*list)->before = NULL;
+        (*list)->after = NULL;
+        current->before = NULL;
+        *list = current;}
+
+      else{
+      current = NULL;
+      *list = current;}
+    return true;
+  return false;
+}
+}
+
+
+
 
 int main()
 {
@@ -129,9 +169,16 @@ int main()
   el_c->before = el_b;
 
   AddToHead(&head,9,9);
-  AddPeredZnach(&head,6,6,4,5);
-  AddPosleZnach(&head,5,5,4,5);
+  AddPeredZnach(&head,6,6,9,9);
+  AddPosleZnach(&head,5,5,3,6);
   struct point *ptrIx = NULL;
+  ptrIx = head;
+  while (ptrIx){
+  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  ptrIx = ptrIx->after;}
+  DelHead(&head);
+  printf("---------------\n");
+  ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
