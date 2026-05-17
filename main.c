@@ -63,7 +63,7 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
         struct point *current = *list;
         for(current = *list; (current->after && (current->x != xx || current->y != yy));current = current->after);
 
-        if (current == NULL){
+        if (current->after == NULL){
       current->after = PtrIx;
       PtrIx->before = current;
         }
@@ -106,6 +106,51 @@ struct point * AddPeredZnach(struct point **list,int x,int y, int xx, int yy){
 }
   return NULL;
 }
+
+
+
+
+struct point * AddatKpos(struct point **list,int x,int y, int k){
+  struct point *PtrIx = (struct point*) malloc(sizeof(struct point));
+  if (PtrIx){
+    PtrIx->x = x;
+    PtrIx->y = y;
+    PtrIx->before = NULL;
+    PtrIx->after = NULL;
+
+    if (*list == NULL){*list = PtrIx;}
+      else{
+
+        if (k ==0){
+          PtrIx->after = *list;
+          (*list)->before = PtrIx;
+          *list=PtrIx;
+          return PtrIx;
+        }
+        struct point *current = *list;
+        int count = 0;
+        while((current->after) != NULL && count < (k)){
+          current= current->after;
+          count++;}
+        if (count == k){
+        PtrIx->before = current->before;
+        (current->before)->after = PtrIx;
+        PtrIx->after = current;
+        current->before = PtrIx;
+}
+        else{
+        current->after = PtrIx;
+        PtrIx->before = current;
+        }
+    }
+
+  return PtrIx;
+}
+  return NULL;
+}
+
+
+
 
 struct point * Find(struct point *list,int x,int y){
   struct point *current = NULL;
@@ -163,7 +208,24 @@ struct point * DelTail(struct point **list){
 
 
 
+bool Clear(struct point **list){
+  if (*list == NULL){return false;}
+  struct point *current = *list;
+  while (current->after != NULL){
+      current = current ->after;
+      free(*list);
+      *list = current;}
+  free(*list);
+  *list = NULL;
+  return true;
+}
+
+
+
+
+
 void PrintList(struct point **list){
+  if (*list == NULL){printf("empty");}
   struct point *current = *list;
   for (current = *list; current->after; current = current->after){
       printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
@@ -199,16 +261,13 @@ int main()
   el_c->before = el_b;
 
   PrintList(&head);
-  printf("%p",Find(head,3,6));
-  printf("\n");
-  PrintList(&head);
+ printf("---------------\n");
+  Clear(&head);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
-  DelHead(&head);
-  AddToHead(&head,12,12);
   printf("---------------\n");
   ptrIx = NULL;
   ptrIx = head;
