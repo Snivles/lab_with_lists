@@ -157,6 +157,7 @@ struct point * Find(struct point *list,int x,int y){
   if (list == NULL){return NULL;}
     else{
         for(current = list; (current->after && (current->x != x || current->y != y));current = current->after);
+        if (current->x != x || current->y != y){return NULL;}
         return current;}
   return NULL;
 }
