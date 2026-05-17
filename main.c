@@ -126,14 +126,14 @@ bool DelHead(struct point **list){
 
       if (current->after != NULL){
         current = current->after;
-        (*list)->before = NULL;
-        (*list)->after = NULL;
+        (*list)= NULL;
         current->before = NULL;
+        free(*list);
         *list = current;}
 
       else{
-      current = NULL;
-      *list = current;}
+      (*list) = NULL;
+      free(*list);}
     return true;
   return false;
 }
@@ -141,6 +141,36 @@ bool DelHead(struct point **list){
 
 
 
+struct point * DelTail(struct point **list){
+  if (*list == NULL){return NULL;}
+    else{
+      struct point *current = *list;
+      for (current = *list; current->after; current = current->after);
+      if (current->before != NULL){
+        current = current->before;
+        current->after = NULL;
+        free((current->after));}
+
+      else{
+      current = NULL;
+      free(*list);
+      *list = current;}
+    return current;
+  return NULL;
+}
+}
+
+
+
+
+void PrintList(struct point **list){
+  struct point *current = *list;
+  for (current = *list; current->after; current = current->after){
+      printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
+      printf("\n");}
+  printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
+  printf("\n");
+}
 
 int main()
 {
@@ -168,15 +198,17 @@ int main()
   el_b->after = el_c;
   el_c->before = el_b;
 
-  AddToHead(&head,9,9);
-  AddPeredZnach(&head,6,6,9,9);
-  AddPosleZnach(&head,5,5,3,6);
+  PrintList(&head);
+  printf("%p",Find(head,3,6));
+  printf("\n");
+  PrintList(&head);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
   DelHead(&head);
+  AddToHead(&head,12,12);
   printf("---------------\n");
   ptrIx = NULL;
   ptrIx = head;
