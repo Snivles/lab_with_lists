@@ -156,8 +156,9 @@ struct point * Find(struct point *list,int x,int y){
   struct point *current = NULL;
   if (list == NULL){return NULL;}
     else{
-        for(current = list; (current->after && (current->x != x || current->y != y));current = current->after);}
-  return current;
+        for(current = list; (current->after && (current->x != x || current->y != y));current = current->after);
+        return current;}
+  return NULL;
 }
 
 
@@ -204,6 +205,40 @@ struct point * DelTail(struct point **list){
   return NULL;
 }
 }
+
+struct point * DelPoZnach(struct point **list,int x,int y){
+  if (*list == NULL){return NULL;}
+
+  struct point *current = Find(*list,x,y); // адрес нужного элемента
+  if (current == NULL){return NULL;}
+  if (current == *list){
+    if (current->after != NULL){
+      current = current->after;
+      current->before = NULL;
+      free(*list);
+      *list = current;
+    }
+    else{
+      free(*list);}
+    return *list;
+  }
+  else{
+      if (current->after != NULL){
+        struct point *save = current;
+        current = current ->before;
+        current->after = save->after;
+        (save->after)->before = current;
+        free(save);}
+      else{
+        current= current->before;
+        current->after = NULL;
+        free(current->after);}
+}
+  return current;
+
+}
+
+
 
 
 
@@ -261,14 +296,14 @@ int main()
   el_c->before = el_b;
 
   PrintList(&head);
- printf("---------------\n");
-  Clear(&head);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
   printf("---------------\n");
+  DelPoZnach(&head,1,2);
+  PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
