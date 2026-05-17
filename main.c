@@ -166,23 +166,22 @@ struct point * Find(struct point *list,int x,int y){
 
 
 
-bool DelHead(struct point **list){
-  if (*list == NULL){return true;}
+struct point * DelHead(struct point **list){
+  if (*list == NULL){return NULL;}
     else{
       struct point *current = *list;
 
       if (current->after != NULL){
-        current = current->after;
-        (*list)= NULL;
-        current->before = NULL;
-        free(*list);
-        *list = current;}
+        (*list)= current->after;
+        (*list)->before = NULL;
+        free(current);
+        return (*list);}
 
       else{
-      (*list) = NULL;
-      free(*list);}
-    return true;
-  return false;
+      free(current);
+      *list = NULL;
+      return (*list);}
+  return NULL;
 }
 }
 
@@ -246,12 +245,7 @@ struct point * DelPoZnach(struct point **list,int x,int y){
 
 bool Clear(struct point **list){
   if (*list == NULL){return false;}
-  struct point *current = *list;
-  while (current->after != NULL){
-      current = current ->after;
-      free(*list);
-      *list = current;}
-  free(*list);
+  while (DelHead(list));
   *list = NULL;
   return true;
 }
@@ -260,14 +254,15 @@ bool Clear(struct point **list){
 
 
 
-void PrintList(struct point **list){
-  if (*list == NULL){printf("empty");}
+bool PrintList(struct point **list){
+  if (*list == NULL){printf("empty"); return false;}
   struct point *current = *list;
   for (current = *list; current->after; current = current->after){
       printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
       printf("\n");}
   printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
   printf("\n");
+  return true;
 }
 
 int main()
@@ -303,7 +298,7 @@ int main()
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
   printf("---------------\n");
-  DelPoZnach(&head,1,2);
+  Clear(&head);
   PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
