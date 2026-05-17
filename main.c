@@ -290,15 +290,19 @@ int main()
 
   el_b->after = el_c;
   el_c->before = el_b;
-
   PrintList(&head);
+
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
   printf("---------------\n");
-  Clear(&head);
+  // AddToHead(&head,10,11);
+  // AddPeredZnach(&head,15,15,10,11);
+  // DelPoZnach(&head,15,15);
+  // AddPosleZnach(&head,20,20,10,11);
+  // DelHead(&head);
   PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
