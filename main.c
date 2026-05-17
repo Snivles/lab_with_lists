@@ -41,8 +41,8 @@ struct point * AddToTail(struct point **list,int x, int y){
     else{
         struct point *current = *list;
         for (current = *list; current->after; current = current->after);
-      current->after = PtrIx;//после элемента
-      PtrIx->before = current;}// до элемента
+      current->after = PtrIx;
+      PtrIx->before = current;}
     return PtrIx;
   }
   return NULL;
@@ -67,7 +67,7 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
       current->after = PtrIx;
       PtrIx->before = current;
         }
-        else{ // для конца
+        else{
         (PtrIx->after) =current->after;
         current->after = PtrIx;
         PtrIx->before = current;
@@ -209,7 +209,7 @@ struct point * DelTail(struct point **list){
 struct point * DelPoZnach(struct point **list,int x,int y){
   if (*list == NULL){return NULL;}
 
-  struct point *current = Find(*list,x,y); // адрес нужного элемента
+  struct point *current = Find(*list,x,y);
   if (current == NULL){return NULL;}
   if (current == *list){
     if (current->after != NULL){
@@ -274,22 +274,6 @@ int main()
   el_a->y = 2;
   el_a->before = NULL;
   el_a->after = NULL;
-  struct point *el_b = (struct point*)malloc(sizeof( struct point));
-  el_b->x = 4;
-  el_b->y = 5;
-  el_b->before = NULL;
-  el_b->after = NULL;
-  struct point *el_c = (struct point*)malloc(sizeof( struct point));
-  el_c->x = 3;
-  el_c->y = 6;
-  el_c->before = NULL;
-  el_c->after = NULL;
-
-  el_a->after =el_b;
-  el_b->before = el_a;
-
-  el_b->after = el_c;
-  el_c->before = el_b;
   PrintList(&head);
 
   struct point *ptrIx = NULL;
@@ -297,12 +281,45 @@ int main()
   while (ptrIx){
   printf("point(%d,%d)", ptrIx->x, ptrIx->y);
   ptrIx = ptrIx->after;}
-  printf("---------------\n");
+
+  //AddPeredZnach(&head,16,25,1,2);
+
+  //AddPosleZnach(&head,25,16,1,2);
+
+  //AddatKpos(&head,5,5,0);
+
+  DelTail(&head);
+
   // AddToHead(&head,10,11);
   // AddPeredZnach(&head,15,15,10,11);
   // DelPoZnach(&head,15,15);
   // AddPosleZnach(&head,20,20,10,11);
   // DelHead(&head);
+
+  // AddToTail(&head,19,19);
+  // AddPosleZnach(&head,20,20,19,19);
+  // DelTail(&head);
+  // DelPoZnach(&head,3,6);
+  // DelPoZnach(&head,1,2);
+  // DelPoZnach(&head,19,19);
+  // DelHead(&head);
+
+
+  // AddToTail(&head,19,19);
+  // AddPosleZnach(&head,20,20,19,19);
+  // Clear(&head);
+
+  // AddToHead(&head,2,2);
+  // AddToHead(&head,3,3);
+  // AddToHead(&head,4,4);
+  // AddatKpos(&head,5,5,2);
+  // AddPeredZnach(&head,8,8,5,5);
+  // printf("\n");
+  // printf("---------");
+  // printf("%p",Find(head,4,4));
+  // printf("---------");
+  // printf("\n");
+
   PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
