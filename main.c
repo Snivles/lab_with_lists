@@ -307,10 +307,10 @@ bool PrintList(struct point **list){
 
 int main()
 {
-  // struct point *head = NULL;
-  // AddToHead(&head,2,2);
-  // PrintList(&head);
-  // Clear(&head);
+  struct point *head = NULL;
+  AddToHead(&head,2,2);
+  PrintList(&head);
+  Clear(&head);
 
 
   // struct point *head = NULL;
@@ -319,10 +319,11 @@ int main()
   // Clear(&head);
 
 
-  struct point *head = NULL;
-  AddPosleZnach(&head,2,2,2,2);
-  PrintList(&head);
-  Clear(&head);
+  // struct point *head = NULL;
+  // AddToHead(&head,1,1);
+  // AddPosleZnach(&head,2,2,2,2);
+  // PrintList(&head);
+  // Clear(&head);
 
 
   // struct point *head = NULL;
@@ -360,13 +361,13 @@ int main()
   // PrintList(&head);
   // DelPoZnach(&head,3,3);
   // DelatKpos(&head,1);
-  struct point *ptrIx = NULL;
-  ptrIx = head;
-  while (ptrIx){
-  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
-  ptrIx = ptrIx->after;}
-  printf("\n");
-  Clear(&head);
+  // struct point *ptrIx = NULL;
+  // ptrIx = head;
+  // while (ptrIx){
+  // printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  // ptrIx = ptrIx->after;}
+  // printf("\n");
+  // Clear(&head);
 
   //AddPeredZnach(&head,16,25,1,2);
 
