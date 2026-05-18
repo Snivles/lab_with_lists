@@ -69,7 +69,6 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
         }
         else{
         (PtrIx->after) =current->after;
-        current->after = PtrIx;
         PtrIx->before = current;
         (current->after) = PtrIx;
       }}
@@ -189,21 +188,21 @@ struct point * DelHead(struct point **list){
 
 struct point * DelTail(struct point **list){
   if (*list == NULL){return NULL;}
-    else{
+  else{
       struct point *current = *list;
       for (current = *list; current->after; current = current->after);
       if (current->before != NULL){
+        struct point *newtail = current;
         current = current->before;
         current->after = NULL;
-        free((current->after));}
+        free(newtail);
+        return *list;}
 
       else{
-      current = NULL;
-      free(*list);
-      *list = current;}
-    return current;
-  return NULL;
-}
+      free(current);
+      *list = NULL;
+      return (*list);}
+  }
 }
 
 struct point * DelPoZnach(struct point **list,int x,int y){
@@ -239,7 +238,45 @@ struct point * DelPoZnach(struct point **list,int x,int y){
 }
 
 
-
+struct point * DelatKpos(struct point **list,int k){
+    if (*list == NULL){return NULL;}
+    else{
+        struct point *current = *list;
+        if (k ==0 && current ->after != NULL){
+          (*list)= current->after;
+          (*list)->before = NULL;
+          free(current);
+          return *list;
+        }
+        else if (k==0 && current->after == NULL){
+          free(current);
+          *list = NULL;
+          return (*list);
+        }
+        int count = 0;
+        while((current->after) != NULL && count < (k)){
+          current= current->after;
+          count++;}
+        if (count == k){
+        struct point *save = (current);
+        current = current->before;
+        current->after = save->after;
+        if((save->after)!= NULL){
+          (save->after)->before= (save->before);
+          free(save);
+          return *list;}
+        else{
+          free(save);
+          return *list;
+}
+        return *list;
+        }
+        else{
+        return NULL;
+        }
+    }
+  return NULL;
+}
 
 
 
@@ -274,13 +311,7 @@ int main()
   el_a->y = 2;
   el_a->before = NULL;
   el_a->after = NULL;
-  PrintList(&head);
 
-  struct point *ptrIx = NULL;
-  ptrIx = head;
-  while (ptrIx){
-  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
-  ptrIx = ptrIx->after;}
 
   //AddPeredZnach(&head,16,25,1,2);
 
@@ -288,7 +319,7 @@ int main()
 
   //AddatKpos(&head,5,5,0);
 
-  DelTail(&head);
+  //DelTail(&head);
 
   // AddToHead(&head,10,11);
   // AddPeredZnach(&head,15,15,10,11);
@@ -320,6 +351,19 @@ int main()
   // printf("---------");
   // printf("\n");
 
+  AddToHead(&head,3,4);
+  AddToHead(&head,5,6);
+  struct point *ptrIx = NULL;
+  ptrIx = head;
+  while (ptrIx){
+  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  ptrIx = ptrIx->after;}
+  printf("\n");
+  PrintList(&head);
+  printf("\n");
+  printf("---------------------------");
+  printf("\n");
+  DelTail(&head);
   PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
