@@ -217,10 +217,11 @@ struct point * DelPoZnach(struct point **list,int x,int y){
       current->before = NULL;
       free(*list);
       *list = current;
+      return *list;
     }
     else{
-      free(*list);}
-    return *list;
+      free(*list);
+      return *list;}
   }
   else{
       if (current->after != NULL){
@@ -307,17 +308,27 @@ bool PrintList(struct point **list){
 int main()
 {
   struct point *head = NULL;
+     for (int i = 0; i < 15; i++){
+         AddatKpos(&head, i, i,i);}
+
+  Clear(&head);
+  PrintList(&head);
 
 
-  PrintList(&head);
-  AddToHead(&head,2,2);
-  PrintList(&head);
-  AddToHead(&head,3,3);
-  PrintList(&head);
-  AddPosleZnach(&head,4,4,3,3);
-  DelHead(&head);
-  DelHead(&head);
-  DelHead(&head);
+
+  // head = Find(head,0,0);
+  //    for (int i = 0; i < 15; i++){
+  //        DelatKpos(&head, 0);}
+  // PrintList(&head);
+
+  // AddToHead(&head,2,2);
+  // PrintList(&head);
+  // AddToHead(&head,3,3);
+  // PrintList(&head);
+  // AddPosleZnach(&head,4,4,3,3);
+  // DelHead(&head);
+  // DelHead(&head);
+  // DelHead(&head);
 
   // AddToHead(&head,2,2);
   // AddPeredZnach(&head,3,3,2,2);
@@ -326,7 +337,6 @@ int main()
   // PrintList(&head);
   // DelPoZnach(&head,3,3);
   // DelatKpos(&head,1);
-  PrintList(&head);
   struct point *ptrIx = NULL;
   ptrIx = head;
   while (ptrIx){
