@@ -69,8 +69,9 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
         }
         else{
         (PtrIx->after) =current->after;
-        PtrIx->before = current;
+        (current->after)->before = PtrIx;
         (current->after) = PtrIx;
+        PtrIx->before = current;
       }}
   return PtrIx;
 }
@@ -306,13 +307,33 @@ bool PrintList(struct point **list){
 int main()
 {
   struct point *head = NULL;
-  struct point *el_a = (struct point*)malloc(sizeof( struct point));
-  head = el_a;
-  el_a->x = 1;
-  el_a->y = 2;
-  el_a->before = NULL;
-  el_a->after = NULL;
 
+
+  PrintList(&head);
+  printf("\n");
+  AddToHead(&head,2,2);
+  PrintList(&head);
+  printf("\n");
+  AddToHead(&head,3,3);
+  PrintList(&head);
+  printf("\n");
+  AddPosleZnach(&head,4,4,3,3);
+
+  // AddToHead(&head,2,2);
+  // AddPeredZnach(&head,3,3,2,2);
+  // AddToTail(&head,4,4);
+  // AddPosleZnach(&head,5,5,4,4);
+  // PrintList(&head);
+  // DelPoZnach(&head,3,3);
+  // DelatKpos(&head,1);
+  PrintList(&head);
+  struct point *ptrIx = NULL;
+  ptrIx = head;
+  while (ptrIx){
+  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  ptrIx = ptrIx->after;}
+  printf("\n");
+  Clear(&head);
 
   //AddPeredZnach(&head,16,25,1,2);
 
@@ -352,23 +373,10 @@ int main()
   // printf("---------");
   // printf("\n");
 
-  AddToHead(&head,3,4);
-  AddToHead(&head,5,6);
-  struct point *ptrIx = NULL;
-  ptrIx = head;
-  while (ptrIx){
-  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
-  ptrIx = ptrIx->after;}
-  printf("\n");
-  PrintList(&head);
-  printf("\n");
-  printf("---------------------------");
-  printf("\n");
-  DelatKpos(&head,2);
-  PrintList(&head);
-  ptrIx = NULL;
-  ptrIx = head;
-  while (ptrIx){
-  printf("point(%d,%d)", ptrIx->x, ptrIx->y);
-  ptrIx = ptrIx->after;}
+  // struct point *ptrIx = NULL;
+  // ptrIx = head;
+  // while (ptrIx){
+  // printf("point(%d,%d)", ptrIx->x, ptrIx->y);
+  // ptrIx = ptrIx->after;}
+  // printf("\n");
 }
