@@ -310,8 +310,8 @@ int main()
   struct point *head = NULL;
      for (int i = 0; i < 15; i++){
          AddatKpos(&head, i, i,i);}
-
-  Clear(&head);
+  head= Find(head,1,1);
+  DelatKpos(&head,2);
   PrintList(&head);
 
 
