@@ -364,7 +364,7 @@ int main()
   printf("\n");
   printf("---------------------------");
   printf("\n");
-  DelTail(&head);
+  DelatKpos(&head,2);
   PrintList(&head);
   ptrIx = NULL;
   ptrIx = head;
