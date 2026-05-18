@@ -266,6 +266,7 @@ struct point * DelatKpos(struct point **list,int k){
           free(save);
           return *list;}
         else{
+          current->after = NULL;
           free(save);
           return *list;
 }
