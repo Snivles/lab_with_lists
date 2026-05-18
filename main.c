@@ -294,7 +294,7 @@ bool Clear(struct point **list){
 
 
 bool PrintList(struct point **list){
-  if (*list == NULL){printf("empty"); return false;}
+  if (*list == NULL){printf("empty\n"); return false;}
   struct point *current = *list;
   for (current = *list; current->after; current = current->after){
       printf("adress - %p , before- %p after- %p ",current,current->before,current->after);
@@ -310,14 +310,14 @@ int main()
 
 
   PrintList(&head);
-  printf("\n");
   AddToHead(&head,2,2);
   PrintList(&head);
-  printf("\n");
   AddToHead(&head,3,3);
   PrintList(&head);
-  printf("\n");
   AddPosleZnach(&head,4,4,3,3);
+  DelHead(&head);
+  DelHead(&head);
+  DelHead(&head);
 
   // AddToHead(&head,2,2);
   // AddPeredZnach(&head,3,3,2,2);
