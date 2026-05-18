@@ -62,7 +62,6 @@ struct point * AddPosleZnach(struct point **list,int x,int y, int xx, int yy){
       else{
         struct point *current = *list;
         for(current = *list; (current->after && (current->x != xx || current->y != yy));current = current->after);
-        if(current->x != xx || current->y != y){return NULL;}
         if (current->after == NULL){
       current->after = PtrIx;
       PtrIx->before = current;
@@ -307,12 +306,15 @@ bool PrintList(struct point **list){
 
 int main()
 {
+  // struct point *head = NULL;
+  // AddToHead(&head,2,2);
+  // PrintList(&head);
+  // Clear(&head);
+
   struct point *head = NULL;
-  AddToHead(&head,2,2);
+  DelHead(&head);
   PrintList(&head);
   Clear(&head);
-
-
   // struct point *head = NULL;
   // AddToTail(&head,2,2);
   // PrintList(&head);
